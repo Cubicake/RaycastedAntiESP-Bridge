@@ -1,0 +1,13 @@
+name: RaycastedAntiESP-Bridge
+description: $description
+prefix: RaycastedAntiESP-Bridge
+version: '$version'
+
+main: games.cubi.raycastedantiesp.bridge.Bridge
+bootstrapper: games.cubi.raycastedantiesp.bridge.BridgeBootstrap
+loader: games.cubi.raycastedantiesp.bridge.BridgeLoader
+api-version: '1.21.4'
+load: STARTUP
+
+authors: [ _Cubicake ]
+website: https://cubi.games
