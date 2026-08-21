@@ -6,6 +6,7 @@ public final class Bridge extends JavaPlugin {
 
     @Override
     public void onEnable() {
+        new FancyCompatibility();
         // Plugin startup logic
     }
 

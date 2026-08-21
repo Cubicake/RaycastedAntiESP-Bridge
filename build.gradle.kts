@@ -7,14 +7,16 @@ plugins {
 
 repositories {
     mavenCentral()
-    maven {
-        url = uri("https://api.modrinth.com/maven")
-    }
+    maven("https://api.modrinth.com/maven")
+    maven("https://repo.fancyinnovations.com/releases")
 }
 
 dependencies {
     paperweight.paperDevBundle("1.21.4-R0.1-SNAPSHOT")
-    implementation("maven.modrinth:bCjNZu0C:EIoQDl6W")
+    implementation("maven.modrinth:bCjNZu0C:EIoQDl6W") //pegged to 0.7.0-Paper-0.10.0
+
+    compileOnly("de.oliver:FancyHolograms:2.9.1")
+    compileOnly("de.oliver:FancyNpcs:2.9.2")
 }
 
 java {
