@@ -11,3 +11,14 @@ load: STARTUP
 
 authors: [ _Cubicake ]
 website: https://cubi.games
+dependencies:
+  bootstrap:
+    RaycastedAntiESP:
+      load: BEFORE
+      required: true
+      join-classpath: true
+  server:
+    RaycastedAntiESP:
+      load: BEFORE
+      required: true
+      join-classpath: true
