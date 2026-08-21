@@ -7,7 +7,8 @@ public final class Bridge extends JavaPlugin {
     @Override
     public void onEnable() {
         new FancyCompatibility();
-        // Plugin startup logic
+        int pluginId = 33555;
+        new Metrics(this, pluginId);
     }
 
     @Override
