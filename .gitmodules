@@ -1,0 +1,4 @@
+[submodule "RaycastedAntiESP"]
+	path = RaycastedAntiESP
+	url = https://github.com/Cubicake/RaycastedAntiESP.git
+	branch = main
