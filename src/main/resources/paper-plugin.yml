@@ -7,18 +7,25 @@ main: games.cubi.raycastedantiesp.bridge.Bridge
 bootstrapper: games.cubi.raycastedantiesp.bridge.BridgeBootstrap
 loader: games.cubi.raycastedantiesp.bridge.BridgeLoader
 api-version: '1.21.4'
-load: STARTUP
+folia-supported: true
 
 authors: [ _Cubicake ]
 website: https://cubi.games
 dependencies:
-  bootstrap:
-    RaycastedAntiESP:
-      load: BEFORE
-      required: true
-      join-classpath: true
   server:
     RaycastedAntiESP:
       load: BEFORE
       required: true
+      join-classpath: true
+    FancyNpcs:
+      load: BEFORE
+      required: false
+      join-classpath: true
+    FancyHolograms:
+      load: BEFORE
+      required: false
+      join-classpath: true
+    CoordinateOffset:
+      load: BEFORE
+      required: false
       join-classpath: true

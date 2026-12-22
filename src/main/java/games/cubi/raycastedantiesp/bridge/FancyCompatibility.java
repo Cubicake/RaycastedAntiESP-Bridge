@@ -8,52 +8,51 @@
 
 package games.cubi.raycastedantiesp.bridge;
 
+import de.oliver.fancyholograms.api.FancyHologramsPlugin;
 import de.oliver.fancyholograms.api.events.*;
 import de.oliver.fancyholograms.api.hologram.Hologram;
+import de.oliver.fancynpcs.api.FancyNpcsPlugin;
 import de.oliver.fancynpcs.api.events.NpcCreateEvent;
 import de.oliver.fancynpcs.api.events.NpcModifyEvent;
+import de.oliver.fancynpcs.api.events.NpcRemoveEvent;
 import de.oliver.fancynpcs.api.events.NpcSpawnEvent;
-import games.cubi.logs.Logger;
 import games.cubi.raycastedantiesp.core.entity.EntityBypassRegistry;
-import games.cubi.raycastedantiesp.paper.utils.PaperListener;
-import org.bukkit.Bukkit;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
+import org.bukkit.event.Listener;
 
-// Entity remove events aren't listened to because the event names are a bit confusing to me and I'm unclear when each event is called.
-// This should not be an issue as NPCs and Holograms are typically static entities which are not spawned or unspawned.
-public class FancyCompatibility {
-    FancyCompatibility() {
-        Logger.info("Attempting to initiate FancyNPCs and FancyHolograms compatibility layer. If you are not using those plugins, you will see an error. This is safe to ignore.", 5);
-        new NPCs();
-        new Holograms();
-    }
-
-    static class NPCs extends PaperListener {
+final class FancyCompatibility {
+    static final class NPCs implements Listener {
+        NPCs() {
+            FancyNpcsPlugin.get().getNpcManager().getAllNpcs().forEach(npc -> EntityBypassRegistry.addEntity(npc.getEntityId()));
+        }
 
         @EventHandler(priority = EventPriority.LOWEST)
         public void npcLoad(NpcSpawnEvent event) {
-            int id = event.getNpc().getEntityId();
-            Logger.info("NpcSpawnEvent called, adding entity: " + id, 1);
-            EntityBypassRegistry.addEntity(id);
+            EntityBypassRegistry.addEntity(event.getNpc().getEntityId());
         }
 
         @EventHandler(priority = EventPriority.LOWEST)
         public void npcLoad(NpcCreateEvent event) {
-            int id = event.getNpc().getEntityId();
-            Logger.info("NpcCreateEvent called, adding entity: " + id, 1);
-            EntityBypassRegistry.addEntity(id);
+            EntityBypassRegistry.addEntity(event.getNpc().getEntityId());
         }
 
         @EventHandler(priority = EventPriority.LOWEST)
         public void npcLoad(NpcModifyEvent event) {
-            int id = event.getNpc().getEntityId();
-            Logger.info("NpcModifyEvent called, adding entity: " + id, 1);
-            EntityBypassRegistry.addEntity(id);
+            EntityBypassRegistry.addEntity(event.getNpc().getEntityId());
+        }
+
+        @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+        public void onNpcRemove(NpcRemoveEvent event) {
+            EntityBypassRegistry.markEntityDespawned(event.getNpc().getEntityId());
         }
     }
 
-    static class Holograms extends PaperListener {
+    static final class Holograms implements Listener {
+        Holograms() {
+            FancyHologramsPlugin.get().getHologramManager().getHolograms().forEach(this::add);
+        }
+
         @EventHandler(priority = EventPriority.LOWEST, ignoreCancelled = true)
         public void onHologramCreate(HologramCreateEvent event) {
             add(event.getHologram());
@@ -69,10 +68,13 @@ public class FancyCompatibility {
             event.getManager().forEach(this::add);
         }
 
+        @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+        public void onHologramDelete(HologramDeleteEvent event) {
+            EntityBypassRegistry.markEntityDespawned(event.getHologram().getEntityId());
+        }
+
         private void add(Hologram hologram) {
-            int id = hologram.getEntityId();
-            Logger.info("Hologram event called, adding entity: " + id, 1);
-            EntityBypassRegistry.addEntity(id);
+            EntityBypassRegistry.addEntity(hologram.getEntityId());
         }
     }
 }
