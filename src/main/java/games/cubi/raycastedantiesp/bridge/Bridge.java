@@ -1,11 +1,22 @@
 package games.cubi.raycastedantiesp.bridge;
 
 import games.cubi.raycastedantiesp.core.players.PlayerRegistry;
+import games.cubi.raycastedantiesp.paper.RaycastedAntiESP;
 import games.cubi.utils.events.CubiKey;
 import org.bukkit.plugin.PluginManager;
 import org.bukkit.plugin.java.JavaPlugin;
 
 public final class Bridge extends JavaPlugin {
+    @Override
+    public void onLoad() {
+        RaycastedAntiESP.PACKET_CONFIGURATION_EVENT.registerUnconditional(CubiKey.from(Bridge.class, "coordinate-offset"), event -> {
+            // CoordinateOffset can still be waiting for its own onEnable when this event fires.
+            if (getServer().getPluginManager().getPlugin("CoordinateOffset") != null) {
+                event.requireMultiBlockCoordinateReconstruction();
+            }
+        });
+    }
+
     @Override
     public void onEnable() {
         PluginManager plugins = getServer().getPluginManager();
