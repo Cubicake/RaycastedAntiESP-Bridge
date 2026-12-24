@@ -3,7 +3,7 @@
 Build with Java 21. Clone with `--recurse-submodules` or run `git submodule update --init --recursive` in Bridge to restore the versions recorded in Git.
 
 ```powershell
-.\gradlew.bat shadowJar
+.\gradlew.bat jar
 ```
 
 ## Updating RaycastedAntiESP
@@ -24,7 +24,7 @@ raycastedAntiEspDir=../RaycastedAntiESP
 ```
 
 Gradle includes uncommitted edits from that checkout. The update task always targets the submodule inside Bridge.
-To verify the pinned source even with an override, run `.\gradlew.bat -PraycastedAntiEspDir=RaycastedAntiESP shadowJar`.
+To verify the pinned source even with an override, run `.\gradlew.bat -PraycastedAntiEspDir=RaycastedAntiESP jar`.
 
 Install the Bridge jar from `build/libs` alongside the matching RaycastedAntiESP snapshot and PacketEvents.
 RaycastedAntiESP and the optional plugin APIs are compile-only dependencies.
