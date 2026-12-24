@@ -1,15 +1,24 @@
 package games.cubi.raycastedantiesp.bridge;
 
 import games.cubi.raycastedantiesp.core.players.PlayerRegistry;
+import games.cubi.raycastedantiesp.paper.PaperParticleSpawner;
 import games.cubi.raycastedantiesp.paper.RaycastedAntiESP;
 import games.cubi.utils.events.CubiKey;
+import org.bukkit.plugin.Plugin;
 import org.bukkit.plugin.PluginManager;
 import org.bukkit.plugin.java.JavaPlugin;
 
 public final class Bridge extends JavaPlugin {
     @Override
     public void onLoad() {
-        RaycastedAntiESP.PACKET_CONFIGURATION_EVENT.registerUnconditional(CubiKey.from(Bridge.class, "coordinate-offset"), event -> {
+        CubiKey offset = CubiKey.from(Bridge.class, "coordinate-offset");
+        Plugin coordinateOffset = getServer().getPluginManager().getPlugin("CoordinateOffset");
+        if (coordinateOffset != null) {
+            // Apply the observer offset independently of the selected particle transport.
+            PaperParticleSpawner.TRANSFORMERS.register(offset, () -> new CoordinateOffsetParticleSpawner(coordinateOffset));
+            PaperParticleSpawner.TRANSFORMERS.getSelectionEvent().registerLast(offset, event -> event.select(offset));
+        }
+        RaycastedAntiESP.PACKET_CONFIGURATION_EVENT.registerUnconditional(offset, event -> {
             // CoordinateOffset can still be waiting for its own onEnable when this event fires.
             if (getServer().getPluginManager().getPlugin("CoordinateOffset") != null) {
                 event.requireMultiBlockCoordinateReconstruction();
